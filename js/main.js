@@ -10,6 +10,23 @@
             passion_title: "Beyond the game",
             passion_text: "게임은 단순한 시간 때우기용 매체가 아닙니다. 플레이어의 선택과 상호작용을 통해 영화나 드라마 이상의 감동과 즐거움을 선사할 수 있는 매력적인 매체입니다.<br><br>C++과 Unreal Engine을 활용해 여러 게임 프로젝트를 진행했고, DirectX 12 · Vulkan 기반 렌더링 엔진과 DXR Path Tracer도 직접 구현하며 엔진 구조에 대한 이해도 넓혔습니다. 게임의 기능을 구현하는 데 그치지 않고, 그 기능이 어떤 구조에서 동작하는지 이해하고 성능까지 개선할 수 있는 게임 프로그래머가 되고자 합니다. 궁극적으로는 이러한 기술적 이해를 바탕으로 플레이어가 오랫동안 지내고 싶은 게임 속 세상을 만들고 싶습니다.",
             portfolio_page_title: "주요 프로젝트",
+            p_db_title: "DeftBlade",
+            p_db_tag1: "Unreal Engine 5",
+            p_db_tag2: "C++",
+            p_db_desc: "검과 도끼를 교체하며 콤보를 이어가고, 회피와 패링으로 보스에 도전하는 3인칭 싱글플레이 액션 게임입니다.",
+            p_db_period: "개발 기간: 2026-10-20 ~ 2026-11-25",
+            p_db_github: "GitHub 보기",
+            p_db_detail_desc: `
+        <p>DeftBlade는 Unreal Engine 5와 C++로 제작한 3인칭 싱글플레이 액션 게임입니다. 검과 도끼를 교체하며 콤보를 이어가고, 회피와 패링을 활용해 적 무리를 돌파한 뒤 보스에 도전합니다. 이동과 회피의 조작감은 NieR: Automata를 참고했고, 무기 교체 콤보는 Ultra Age에서 영감을 얻었습니다. 개인 프로젝트로 전투 로직, 적 AI, 애니메이션 연동과 전투 UI를 구현했습니다.</p>
+        <h4><strong>주요 구현 내용</strong></h4>
+        <ul>
+            <li><strong>C++ 전투 시스템과 무기 교체 콤보</strong><br>플레이어와 적이 전투 컴포넌트에서 공격 실행과 타격 판정 코드를 재사용하도록 구성했습니다. 무기별 공격 몽타주와 콤보 분기를 Data Asset으로 관리하고, 연계 가능 시점보다 일찍 누른 입력은 버퍼에 한 건 저장해 후속 공격에 사용했습니다. 약·강공격 분기, 공중 콤보, 공격 중 무기 교체를 구현했습니다.</li>
+            <li><strong>애니메이션 기반 타격 판정</strong><br>공격 몽타주의 유효 타격 구간에서 칼날의 이동 경로를 구체 스윕으로 검사했습니다. 한 프레임에 짧은 타격 구간을 통째로 지나갈 수 있어, 이전과 현재 재생 위치 사이에서 유효 구간과 겹치는 부분의 포즈를 샘플링하도록 구현했습니다. 여러 번의 스윕이 같은 적에게 닿아도 한 타격 구간에서는 피해가 한 번만 적용됩니다.</li>
+            <li><strong>내려찍기 착지 충돌 문제 해결</strong><br>적 바로 위에서 내려찍을 때 적의 캡슐이 착지 표면으로 잡혀 충격파가 기울거나 플레이어가 튕기는 문제가 있었습니다. 내려찍기 중에는 캐릭터끼리 겹칠 수 있게 하고, 하강 경로의 타격은 별도 스윕으로 검사했습니다. 지면과의 착지 충돌 결과로 충격파를 생성하고, 적과의 겹침이 풀린 뒤 캐릭터 간 충돌을 복구하도록 수정했습니다.</li>
+            <li><strong>다수 적 AI와 보스 패턴</strong><br>AI Perception, Blackboard, Behavior Tree를 활용해 적이 순찰하다가 플레이어를 발견하면 추격하고, 시야를 놓치면 마지막으로 본 위치를 수색하도록 구현했습니다. 여러 적이 같은 위치에 몰리는 문제를 줄이기 위해 먼저 접근하는 적은 최대 두 명으로 제한하고, 나머지는 주변 적과 간격을 둔 위치로 이동하도록 했습니다. 접근한 적의 공격 시작 시점도 조율했으며, 보스의 공격 선택에는 플레이어와의 거리, 공중 상태, 직전 공격을 반영했습니다.</li>
+            <li><strong>조작 안내, 전투 점수와 체크포인트</strong><br>Enhanced Input으로 키보드·마우스와 게임패드를 지원하고, 사용 중인 장치에 맞춰 튜토리얼의 조작 안내를 바꾸었습니다. 최근에 쓰지 않은 기술의 명중, 콤보 마무리, 패링에 보너스 점수를 부여했습니다. 보스전에서 패배하면 앞선 전투를 완료한 상태와 보스 진입 전 점수를 복원해 보스 방 입구에서 재도전할 수 있도록 구현했습니다.</li>
+        </ul>
+    `,
             p_we_title: "WestEngine",
             p_we_desc: "DirectX 12/Vulkan 듀얼 백엔드 RHI, Bindless 리소스 모델, Render Graph, GPU-driven 렌더링, Deferred PBR 파이프라인을 구현한 렌더링 엔진입니다.",
             p_we_tag1: "DirectX 12",
@@ -117,6 +134,23 @@
             passion_title: "Beyond the game",
             passion_text: "Games are not simply a way to pass the time. Through player choice and interaction, they can deliver moving and enjoyable experiences beyond what films or television dramas can offer.<br><br>I have worked on several game projects using C++ and Unreal Engine, and broadened my understanding of engine architecture by building a DirectX 12/Vulkan rendering engine and a DXR Path Tracer. I want to become a game programmer who not only implements features, but also understands the structures they run on and can improve their performance. Ultimately, I want to use this technical understanding to create game worlds that players want to spend a long time in.",
             portfolio_page_title: "Featured Projects",
+            p_db_title: "DeftBlade",
+            p_db_tag1: "Unreal Engine 5",
+            p_db_tag2: "C++",
+            p_db_desc: "A single-player third-person action game built around weapon-switch combos, dodges, and parries.",
+            p_db_period: "Development period: 2026-10-20 ~ 2026-11-25",
+            p_db_github: "View on GitHub",
+            p_db_detail_desc: `
+        <p>DeftBlade is a third-person single-player action game I built with Unreal Engine 5 and C++. Players switch between a sword and an axe mid-combo, then dodge and parry through enemy groups on the way to a boss fight. NieR: Automata inspired the movement and evasion, and Ultra Age inspired the weapon-switch combos. I implemented the combat, enemy AI, animation integration, and combat UI as a solo project.</p>
+        <h4><strong>Key Implementation Details</strong></h4>
+        <ul>
+            <li><strong>C++ combat and weapon-switch combos</strong><br>The player and enemies reuse attack execution and hit detection through a combat component. Weapon data assets define attack montages and combo branches. A single-slot input buffer holds an early press until the next move can start, supporting light and heavy branches, aerial chains, and mid-combo weapon swaps.</li>
+            <li><strong>Animation-driven hit detection</strong><br>Sphere sweeps follow the blade during each montage's active hit window. When a frame crosses an entire short window, the system samples poses inside the interval covered by both the frame and the hit window. Repeated sweeps can contact the same target, and the system applies damage at most once per target within that window.</li>
+            <li><strong>Air slam landing fix</strong><br>An enemy capsule could register as the landing surface during a slam, tilting the shockwave or pushing the player upward. During the move, characters can overlap and a separate sweep checks hits along the descent. The landing impact uses the ground contact, and character blocking is restored once the overlapped capsules separate.</li>
+            <li><strong>Group AI and boss attacks</strong><br>Enemy patrol, pursuit, and last-known-position search use AI Perception, a Blackboard, and Behavior Trees. Up to two enemies approach first while the others seek positions with more space. Attack starts are coordinated separately. The boss also considers distance, whether the player is airborne, and its previous attack when selecting a move.</li>
+            <li><strong>Input prompts, scoring, and checkpoints</strong><br>Enhanced Input supports keyboard and mouse as well as a gamepad, with tutorial prompts that adapt to the active device. Previously unused techniques within the recent hit history, combo finishers, and parries earn bonus points. Retrying the boss restores the cleared encounter state and the score saved on entry.</li>
+        </ul>
+    `,
             p_we_title: "WestEngine",
             p_we_desc: "A DirectX 12/Vulkan dual-backend rendering engine with a bindless RHI, render graph, GPU-driven rendering, and deferred PBR pipeline.",
             p_we_tag1: "DirectX 12",
